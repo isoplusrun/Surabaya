@@ -5,9 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Registrasi ISOPLUS RUN JAKARTA</title>
+<title>Pendaftaran ISOPLUS RUN</title>
 
-<!-- EMAIL JS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <script>
@@ -22,18 +21,17 @@ body{
 font-family:Arial;
 background:#0b4c8c;
 margin:0;
-padding:0;
 display:flex;
 justify-content:center;
 }
 
 .container{
 background:white;
-max-width:500px;
 width:95%;
-margin:40px;
+max-width:520px;
+margin:30px;
 padding:25px;
-border-radius:10px;
+border-radius:12px;
 box-shadow:0 5px 20px rgba(0,0,0,0.2);
 }
 
@@ -51,14 +49,14 @@ margin-bottom:25px;
 .step{
 width:33%;
 text-align:center;
-font-size:14px;
+font-size:13px;
 }
 
 .bar{
 height:6px;
 background:#ddd;
+border-radius:10px;
 margin-top:5px;
-border-radius:5px;
 }
 
 .active .bar{
@@ -74,9 +72,9 @@ display:block;
 }
 
 label{
-font-weight:bold;
 display:block;
-margin-top:15px;
+margin-top:14px;
+font-weight:bold;
 }
 
 input,select{
@@ -94,7 +92,7 @@ margin-top:20px;
 }
 
 button{
-padding:12px 18px;
+padding:12px 20px;
 border:none;
 border-radius:20px;
 font-weight:bold;
@@ -118,10 +116,10 @@ margin-top:20px;
 
 .qris-box{
 text-align:center;
-background:#f5f5f5;
+background:#f2f2f2;
 padding:15px;
-border-radius:8px;
-margin-bottom:20px;
+border-radius:10px;
+margin-bottom:15px;
 }
 
 .qris-box img{
@@ -233,23 +231,27 @@ Step 3
 <div class="form-step">
 
 <div class="qris-box">
-<h3>SCAN QRIS TO PAYMENT</h3>
+
+<h3>Scan QRIS Pembayaran</h3>
+
 <img src="qris.png">
-<p>Silakan scan QRIS untuk melakukan pembayaran.</p>
+
+<p>Setelah pembayaran upload bukti di bawah ini</p>
+
 </div>
 
 <label>Upload KTP / Identitas</label>
-<input type="file" name="ktp">
+<input type="file" name="ktp" required>
 
 <label>Upload Bukti Pembayaran</label>
-<input type="file" name="bukti">
+<input type="file" name="bukti" required>
 
 <label style="margin-top:15px;">
 <input type="checkbox" required>
-Saya setuju dengan syarat & ketentuan lomba
+Saya menyetujui syarat & ketentuan lomba
 </label>
 
-<button type="submit" class="submit">
+<button type="submit" class="submit" id="btnSubmit">
 Daftar Sekarang
 </button>
 
@@ -265,16 +267,16 @@ Daftar Sekarang
 
 <script>
 
-const nextBtns = document.querySelectorAll(".next");
-const prevBtns = document.querySelectorAll(".prev");
-const steps = document.querySelectorAll(".form-step");
-const indicators = document.querySelectorAll(".step");
+const nextBtns=document.querySelectorAll(".next");
+const prevBtns=document.querySelectorAll(".prev");
+const steps=document.querySelectorAll(".form-step");
+const indicators=document.querySelectorAll(".step");
 
-let current = 0;
+let current=0;
 
 nextBtns.forEach(btn=>{
 btn.onclick=()=>{
-if(current < steps.length-1){
+if(current<steps.length-1){
 
 steps[current].classList.remove("active");
 indicators[current].classList.remove("active");
@@ -290,7 +292,7 @@ indicators[current].classList.add("active");
 
 prevBtns.forEach(btn=>{
 btn.onclick=()=>{
-if(current > 0){
+if(current>0){
 
 steps[current].classList.remove("active");
 indicators[current].classList.remove("active");
@@ -308,6 +310,11 @@ document.getElementById("form-daftar").addEventListener("submit",function(e){
 
 e.preventDefault();
 
+const btn=document.getElementById("btnSubmit");
+
+btn.innerHTML="Mengirim...";
+btn.disabled=true;
+
 emailjs.sendForm(
 "service_uj3xa7s",
 "template_u76o5d7",
@@ -315,12 +322,17 @@ this
 ).then(function(){
 
 alert("Pendaftaran berhasil dikirim!");
+
 document.getElementById("form-daftar").reset();
+
 location.reload();
 
 },function(error){
 
 alert("Gagal mengirim data");
+
+btn.innerHTML="Daftar Sekarang";
+btn.disabled=false;
 
 });
 
